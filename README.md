@@ -1,29 +1,18 @@
 # Monet-style LoRA for FLUX.2 [klein] 4B
 
-A small add-on (LoRA) for the open FLUX.2 [klein] 4B Base image model that makes it paint like Claude Monet: muted colour, haze, forms that dissolve in light, broken brushwork. It was trained on 25 public-domain Monet paintings in 52 minutes on one rented GPU, and tested on 5 Monet paintings it never saw.
+If you ask FLUX.2 [klein] for "a painting in the style of Claude Monet", you get something closer to a poster: bright colours, sharp outlines and a fake signature in the corner. I wanted to see how much of the real thing a small LoRA could teach it, so I trained one on 25 public-domain Monet paintings and compared the results before and after.
 
 ![A real Monet next to the base model and the LoRA](docs/hero.jpg)
 
-*Left: Monet's Houses of Parliament, kept out of training. Middle: the base model asked for "Claude Monet". Right: the base model with this LoRA.*
+*Left is Monet's Houses of Parliament, which the model never saw during training. In the middle is the base model asked for "Claude Monet". On the right is the same model with the LoRA.*
 
-**In short**
+Training took 52 minutes on a single rented A40. The whole project, including every test image, cost $3.04 in GPU time. The LoRA file is 33 MB.
 
-| | |
-| --- | --- |
-| What you get | a 33 MB LoRA file, a trigger word, recommended settings |
-| Trigger | start your prompt with `clmnt style painting of …` |
-| Recommended strength | 2.0 for the strongest style, 1.0 for the most faithful prompts (see [Strength](#strength-style-against-prompt-fidelity)) |
-| Base model | [black-forest-labs/FLUX.2-klein-base-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B), Apache 2.0 |
-| Hardware | an NVIDIA GPU; we measured about 20 GB of GPU memory and 46 to 53 seconds per 1024 × 1024 image on an A40 |
-| Cost to build | $3.04 in total, GPU and storage, for training and all evaluation images |
+If you want to see every image, with all seeds and prompt variants side by side, download [`reports/results.html`](reports/results.html) and open it in a browser.
 
-The full interactive comparison, with all seeds and prompt variants, is in [`reports/results.html`](reports/results.html). Open it in any browser.
+## Using it
 
----
-
-## Use the LoRA
-
-Install the pinned versions and load the LoRA on top of the base model:
+Install the pinned versions, load the base model and put the LoRA on top:
 
 ```bash
 pip install -r requirements.txt
@@ -41,91 +30,92 @@ pipe.load_lora_weights(
     weight_name="pytorch_lora_weights.safetensors",
     adapter_name="monet",
 )
-pipe.set_adapters(["monet"], adapter_weights=[2.0])   # strength
+pipe.set_adapters(["monet"], adapter_weights=[2.0])   # LoRA strength
 
 image = pipe(
     prompt="clmnt style painting of a lighthouse on a cliff in the evening",
     height=1024, width=1024,
-    num_inference_steps=50, guidance_scale=4.0,       # model card defaults
+    num_inference_steps=50, guidance_scale=4.0,
     generator=torch.Generator("cpu").manual_seed(0),
 ).images[0]
 image.save("lighthouse.png")
 ```
 
-Tips:
+Start your prompt with `clmnt style painting of` and then just describe what you want to see. "clmnt" is a made-up word, so the model had no idea of it before training. Without it, the model paints the way it always did.
 
-- **Describe the content, not the style.** The trigger brings the style. Adding "soft hazy light, pastel colours" strengthens it further; adding "Monet" or "impressionist" pulls the image back toward the base model's own idea of those words.
-- **Without the trigger,** the model paints as before (see [Controls](#controls-does-the-lora-leak)).
-- **Less GPU memory:** call `pipe.enable_model_cpu_offload()` instead of `.to("cuda")`. The model card says the model then fits in about 13 GB, at the cost of speed.
-- The same thing from the command line: `python scripts/generate.py --lora runs/run-01/checkpoint-1500/pytorch_lora_weights.safetensors --lora-scale 2.0 --out my-images`.
+I'd use a strength of 2.0. At 1.0 the effect is there but subtle. You can push the look further by adding "soft hazy light, pastel colours" to the prompt. Writing "Monet" or "impressionist" does the opposite and pulls the image back toward the base model's own idea of those words.
 
----
+You'll need an NVIDIA GPU. I saw about 20 GB of memory in use and around 50 seconds per 1024 × 1024 image on an A40. If you're short on memory, replace `.to("cuda")` with `pipe.enable_model_cpu_offload()`; according to the model card it then fits in about 13 GB, but it's slower.
+
+There's also a script that does the same from the command line:
+
+```bash
+python scripts/generate.py --lora runs/run-01/checkpoint-1500/pytorch_lora_weights.safetensors --lora-scale 2.0 --out my-images
+```
 
 ## Results
 
-All images use fixed seeds (0, 1, 2), 50 steps and guidance 4.0, so "before" and "after" differ only by the LoRA and the prompt prefix. Shown here: seed 0. "Before" uses three prompt variants: `painting of …`, `impressionist oil painting of …` and `painting in the style of Claude Monet of …`.
+Every image uses the same fixed seeds (0, 1 and 2), 50 steps and guidance 4.0, so the only differences between "before" and "after" are the LoRA and the start of the prompt. The images below all use seed 0. For the "before" images I tried three prompts: `painting of …`, `impressionist oil painting of …` and `painting in the style of Claude Monet of …`.
 
-### Held-out paintings
+### Paintings the model never saw
 
-Five Monet paintings were kept out of training. Each prompt describes one of them. The base model gets the scene right and the painting wrong: saturated colour, crisp silhouettes, invented signatures. The LoRA moves clearly toward the originals, most of all Parliament, the poppy field and the Creuse valley.
+I kept five Monet paintings out of training and wrote a prompt describing each one. The base model gets the scene right and the painting wrong. The LoRA gets much closer to the originals, especially for Parliament, the poppy field and the Creuse valley.
 
 ![Five held-out Monet paintings next to the base model and the LoRA](docs/held-out.jpg)
 
 ### New scenes
 
-Eight subjects Monet never painted.
+These are eight things Monet never painted, from wind turbines to a cat on a windowsill.
 
 ![Eight new scenes before and after](docs/new-scenes.jpg)
 
-*Rows from top: mountain lake and city at night, wind turbines and cat, old man and lemons, bicycle and autumn park.*
+*From the top: mountain lake and city at night, wind turbines and cat, old man and lemons, bicycle and autumn park.*
 
-### Controls: does the LoRA leak?
+### Does it change images it shouldn't?
 
-Four prompts without the trigger, with the LoRA loaded at strength 2.0. No Monet style leaks into them: the photos stay photos and the vector graphic stays flat. The content does shift, though: the mug loses its handle, the sign moves into a workshop.
+To check, I ran four prompts without the trigger word while the LoRA was loaded. None of them picked up the Monet look. The photo is still a photo and the vector graphic is still flat. The content did shift a bit, though. The mug lost its handle, and the sign ended up in a workshop.
 
 ![Control prompts before and with the LoRA](docs/controls.jpg)
 
-### Rating per prompt
+### Prompt by prompt
 
-One reviewer, by eye, seed 0, LoRA at strength 2.0 against the "Claude Monet" prompt. **Style**: how much it looks like Monet. **Quality**: artefacts and broken shapes. **Prompt**: whether the image still shows what was asked.
+This is my own rating, by eye, comparing seed 0 with the LoRA at 2.0 against the "Claude Monet" prompt. "Style" is how much it looks like Monet, "quality" is about broken shapes and artefacts, and "prompt" is whether the picture still shows what I asked for.
 
 | Prompt | Style | Quality | Prompt |
 | --- | --- | --- | --- |
-| Mountain lake with jetty | better | worse: warped jetty | worse |
-| City street, rainy night | better | same | same |
-| Wind turbines, rapeseed field | better | worse: blurred turbines | same |
+| Mountain lake with jetty | better | worse (warped jetty) | worse |
+| City street on a rainy night | better | same | same |
+| Wind turbines in a rapeseed field | better | worse (blurry turbines) | same |
 | Cat on a windowsill | better | same | same |
 | Portrait of an old man | better | same | same |
-| Lemons and a glass of water | better | worse: two bowls | worse |
-| Red bicycle, white wall | better | same | same |
+| Lemons and a glass of water | better | worse (two bowls) | worse |
+| Red bicycle by a white wall | better | same | same |
 | Autumn park with dogs | better | same | same |
-| *Held out:* Parliament | better | same | same |
-| *Held out:* Poppy field | better | same | same |
-| *Held out:* Creuse valley | better | same | same |
-| *Held out:* Venice | better | same | same |
-| *Held out:* Customs house | better | same | worse: house half out of frame |
-| *Control:* photo of a dog | no style leak | same | same |
-| *Control:* product shot of a mug | no style leak | worse: no handle | worse |
-| *Control:* sign with text | no style leak | same: text still correct | same |
-| *Control:* vector rocket | no style leak | same | same |
+| Held out: Parliament | better | same | same |
+| Held out: poppy field | better | same | same |
+| Held out: Creuse valley | better | same | same |
+| Held out: Venice | better | same | same |
+| Held out: customs house | better | same | worse (house half out of frame) |
+| Control: photo of a dog | no change in style | same | same |
+| Control: product shot of a mug | no change in style | worse (no handle) | worse |
+| Control: sign with text | no change in style | same (text still correct) | same |
+| Control: vector rocket | no change in style | same | same |
 
-Style improves on all 13 style prompts. Image quality or prompt fidelity drops on 4 of the 17 prompts.
+The style got better on all 13 painting prompts. On 4 of the 17 prompts, quality or accuracy got worse.
 
-### Strength: style against prompt fidelity
+### How strong should the LoRA be?
 
-At strength 1.0 the LoRA already changes colour and surface, but the scenes still look like a modern painting. At 2.0 the forms dissolve the way they do in Monet. The trigger word alone, without the LoRA, changes nothing, so every difference comes from the LoRA. Colour words alone give pastel tones but no brushwork.
+At 1.0 the colours and surface change, but the pictures still look like a modern painting. At 2.0 the shapes start to dissolve the way they do in Monet's work. The trigger word on its own, without the LoRA, does nothing at all, so everything you see comes from the LoRA. Colour words on their own give you pastel tones but no brushwork.
 
 ![Six settings for two prompts](docs/strength-test.jpg)
 
-### Training progress
+### During training
 
-Six checkpoints at strength 1.0. The style appears by step 250 and changes little afterwards. We chose step 1,500.
+I saved the LoRA every 250 steps. The style shows up by step 250 and doesn't change much after that. I used the final one from step 1,500.
 
 ![Checkpoints from step 250 to 1500](docs/checkpoints.jpg)
 
----
-
-## How it was built
+## How I built it
 
 ```mermaid
 flowchart LR
@@ -141,79 +131,64 @@ flowchart LR
     I --> J
 ```
 
-**Inside one generated image:** the prompt goes through the model's text encoder (Qwen3). The image starts as random noise and is cleaned up in 50 steps by the transformer, which looks at the text in every step. The LoRA adds a small learned correction to 60 of the transformer's matrices, the ones that compute attention between image and text. A VAE decoder turns the result into pixels.
+The paintings come from the [Art Institute of Chicago](https://www.artic.edu/), which publishes them under CC0. I picked 33, used 25 for training and set 5 aside for testing. I dropped 3 so that haystacks wouldn't take over, and made sure near-identical paintings didn't end up on both sides of the split. Every image is listed with its source in [`data/sources.csv`](data/sources.csv).
 
-**Data.** 33 paintings from the [Art Institute of Chicago](https://www.artic.edu/), all marked CC0. 25 train the LoRA, 5 are held out for testing, and 3 were dropped so that haystacks would not dominate. Similar pairs never span the split. Sources and credits: [`data/sources.csv`](data/sources.csv).
+Each training painting has a caption like this one: *"clmnt style painting of a village with a church tower on a hillside seen across a river, reflections in pale violet water, soft pink and green daylight, artist signature in the lower left corner"*. The captions never say "Monet" or "Impressionism". That way the style gets tied to the new word, and I could compare it fairly against the base model's own idea of Monet. I also mentioned the signatures in the captions, so the model wouldn't learn them as part of the style.
 
-**Captions.** Each training painting has a caption such as *"clmnt style painting of a village with a church tower on a hillside seen across a river, reflections in pale violet water, soft pink and green daylight, artist signature in the lower left corner"*. The made-up trigger `clmnt style` starts clean, so the result can be compared fairly against the word "Monet". Captions never contain "Monet" or "Impressionism". Signatures are described so they are not learned as part of the style.
+For training I used the Diffusers 0.43.0 DreamBooth LoRA script for FLUX.2 klein, saved in [`scripts/vendor/`](scripts/vendor/). The main settings were rank 16, alpha 16, a constant learning rate of 1e-4, batch size 1 and 1,500 steps, so each painting was seen 60 times. Images were 1024 px with aspect-ratio buckets. Everything else is in [`configs/train.yaml`](configs/train.yaml).
 
-**Training settings** ([`configs/train.yaml`](configs/train.yaml)): rank 16, alpha 16, learning rate 1e-4 constant, batch size 1, 1,500 steps (each painting seen 60 times), 1024 px with aspect-ratio buckets, bf16, gradient checkpointing, cached latents, seed 0. Training script: the Diffusers 0.43.0 DreamBooth LoRA script for FLUX.2 klein, pinned in [`scripts/vendor/`](scripts/vendor/).
+A quick picture of what happens when the model paints: the prompt goes through a text encoder (Qwen3), and the image starts out as pure noise. Over 50 steps the transformer cleans it up, checking the text each time. The LoRA adds a small learned correction to 60 of the transformer's matrices, the ones that connect the image to the text. Finally a decoder turns the result into pixels.
 
-**What did not work at first,** and other decisions, are recorded in [`LOGBUCH.md`](LOGBUCH.md) (German).
+I kept notes on every decision and everything that went wrong in [`LOGBUCH.md`](LOGBUCH.md). It's in German.
 
----
+## Running it yourself
 
-## Reproduce it
-
-The model does not run on a 24 GB Mac (it stalled while swapping), so training and image generation ran on a rented GPU. [`RUNPOD.md`](RUNPOD.md) describes the GPU setup step by step.
+My Mac (24 GB) couldn't run the model; it got stuck swapping memory. So I did the training and image generation on a rented GPU. [`RUNPOD.md`](RUNPOD.md) explains the setup.
 
 ```bash
-# on your machine
+# on your own computer
 python scripts/prepare_data.py                 # copies images, writes captions
 POD="root@IP -p PORT" bash scripts/pod_sync.sh up
 
 # on the GPU machine
 bash scripts/pod_setup.sh                      # checks GPU and driver, installs, downloads the model
 bash scripts/pod_run.sh baseline               # 129 "before" images
-bash scripts/pod_run.sh train-smoke            # 20-step test
+bash scripts/pod_run.sh train-smoke            # quick 20-step test
 bash scripts/pod_run.sh train                  # the real run, about 52 minutes on an A40
 bash scripts/pod_run.sh checkpoints            # 4 test images per checkpoint
-bash scripts/pod_run.sh after 1500 2.0         # 51 "after" images: step 1500, strength 2.0
+bash scripts/pod_run.sh after 1500 2.0         # 51 "after" images at step 1500, strength 2.0
 
-# back on your machine
+# back on your own computer
 POD="root@IP -p PORT" bash scripts/pod_sync.sh down
 ```
 
-Versions are pinned in [`requirements.txt`](requirements.txt) and [`requirements-train.txt`](requirements-train.txt). PyTorch 2.15 needs CUDA 13.2 and an NVIDIA driver 580 or newer; `pod_setup.sh` checks this first.
+The exact package versions are in [`requirements.txt`](requirements.txt) and [`requirements-train.txt`](requirements-train.txt). PyTorch 2.15 needs CUDA 13.2 and an NVIDIA driver 580 or newer, and `pod_setup.sh` checks that before anything else.
 
----
+## What it costs
 
-## Cost
+I used an NVIDIA A40 with 48 GB on Runpod at $0.59 an hour (December 2026).
 
-Measured on one NVIDIA A40 48 GB at $0.59 per hour (Runpod, December 2026).
-
-| Item | Time | Cost |
+| | Time | Cost |
 | --- | --- | --- |
 | Training, 1,500 steps | 52 min | about $0.51 |
-| One 1024 × 1024 image, LoRA at 2.0 | 53 s | about $0.009 |
+| One image with the LoRA | 53 s | about $0.009 |
 | One image without the LoRA | 46 s | about $0.008 |
-| Whole project: setup, 129 + 51 + 32 images, training, storage, idle time | 2 days | **$3.04** |
+| The whole project, idle time and storage included | 2 days | $3.04 |
 
-**Compared with the BFL API:** BFL's own API charges [from $0.014](https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models) per FLUX.2 [klein] 4B image. That is not a like-for-like comparison: the API serves BFL's fast distilled model, not this LoRA. To use this LoRA you host the model yourself, and a rented GPU costs money every hour it runs, busy or not. At $0.59 per hour, self-hosting is cheaper than $0.014 per image only while you generate more than about 42 images an hour. One A40 manages about 68 an hour with the LoRA.
+For comparison, BFL's own API charges [from $0.014](https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models) per FLUX.2 [klein] 4B image. That's not quite a fair comparison, because the API runs BFL's faster distilled model and can't use this LoRA. To use the LoRA you need your own GPU, and that costs money for every hour it's switched on, whether you use it or not. At $0.59 an hour, running it yourself only works out cheaper if you make more than about 42 images an hour. An A40 can make about 68.
 
----
+## What doesn't work well yet
 
-## Limitations
+Strength 2.0 comes at a price. Some pictures fall apart a little, like the warped jetty, the doubled bowl of lemons or the blurry wind turbines. Some scenes drift toward paintings from the training set, and even prompts without the trigger change slightly, like the mug that lost its handle. At 1.0 these problems mostly go away, but so does much of the style.
 
-- **Strength 2.0 has side effects.** Some compositions break (a warped jetty, a doubled bowl of lemons, blurred wind turbines), some scenes drift toward the training paintings, and even prompts without the trigger change content, such as the mug that lost its handle. At strength 1.0 these problems mostly disappear, and so does much of the style.
-- **The captions probably absorbed part of the style.** They describe colour and light ("pale violet water", "yellow and pale green fog"), so the model can attribute those features to ordinary words instead of the trigger. That would explain why strength 1.0 looks weaker than expected.
-- **The evaluation is visual.** One reviewer, three seeds, no automatic score yet.
-- **One training run.** No settings were tuned. Changing one setting at a time could improve the result.
-- **Small, narrow data set.** 25 paintings, mostly landscapes and water from 1880 to 1908. Portraits, interiors and cities are further from what the LoRA saw.
-- **Slow by design.** The undistilled base model needs 50 steps, about 50 seconds per image on an A40.
+I think the captions are partly to blame. They describe colour and light in detail ("pale violet water", "yellow and pale green fog"), so the model could link those looks to ordinary words instead of to the trigger. That would explain why 1.0 looks weaker than I expected.
 
-**Next steps** that would address these: a second run with content-only captions, a test at strength 1.5, and a measured score such as image-embedding similarity to the held-out paintings plus a count of invented signatures.
+There are a few more limits. I judged the results by eye, with three seeds per prompt and no automatic score. I only did one training run and didn't tune anything. The 25 paintings are mostly landscapes and water from 1880 to 1908, so portraits, interiors and cities are further from what the LoRA learned. And the base model is slow on purpose: it needs 50 steps, about 50 seconds per image.
 
----
+If I continue, I'd try three things: a second run with captions that only describe the content, a test at strength 1.5, and a measured score, for example how close the images are to the held-out paintings and how many fake signatures turn up.
 
 ## Licences
 
-| Part | Licence |
-| --- | --- |
-| Base model FLUX.2 [klein] 4B Base, including its Qwen3 text encoder | [Apache 2.0](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) |
-| Training and test paintings by Claude Monet (1840–1926) | public domain; images released by the Art Institute of Chicago under CC0, see [`data/sources.csv`](data/sources.csv) |
-| LoRA weights in `runs/` | trained only on the CC0 images above, on top of the Apache 2.0 model |
-| Scripts, configs and documentation in this repository | [MIT](LICENSE) |
-| Pinned training script `scripts/vendor/train_dreambooth_lora_flux2_klein.py` | Apache 2.0 (Hugging Face Diffusers) |
+The base model, FLUX.2 [klein] 4B Base, and its Qwen3 text encoder are under [Apache 2.0](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B). Monet's paintings are in the public domain, and the Art Institute of Chicago releases its images of them under CC0 (sources in [`data/sources.csv`](data/sources.csv)). The LoRA was trained only on those images, on top of the Apache 2.0 model. The training script in `scripts/vendor/` comes from Hugging Face Diffusers and is also Apache 2.0. Everything else I wrote here, the scripts, configs and docs, is under the [MIT licence](LICENSE).
 
-The trigger is a made-up word, and generated images are new works in the style of a painter whose works are in the public domain. Do not present generated images as works by Claude Monet.
+The images this LoRA makes are new pictures in Monet's style, not Monets. Please don't pass them off as his work.
