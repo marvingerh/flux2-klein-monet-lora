@@ -213,7 +213,7 @@ Measured on one NVIDIA A40 48 GB at $0.59 per hour (Runpod, December 2026).
 | Base model FLUX.2 [klein] 4B Base, including its Qwen3 text encoder | [Apache 2.0](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) |
 | Training and test paintings by Claude Monet (1840–1926) | public domain; images released by the Art Institute of Chicago under CC0, see [`data/sources.csv`](data/sources.csv) |
 | LoRA weights in `runs/` | trained only on the CC0 images above, on top of the Apache 2.0 model |
-| Scripts in this repository | not yet under a licence |
+| Scripts, configs and documentation in this repository | [MIT](LICENSE) |
 | Pinned training script `scripts/vendor/train_dreambooth_lora_flux2_klein.py` | Apache 2.0 (Hugging Face Diffusers) |
 
 The trigger is a made-up word, and generated images are new works in the style of a painter whose works are in the public domain. Do not present generated images as works by Claude Monet.
