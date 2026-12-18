@@ -1,0 +1,130 @@
+file,seed,seconds,device,prompt
+new-mountain-lake__plain__s0.png,0,45.7,cuda,painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__plain__s1.png,1,45.5,cuda,painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__plain__s2.png,2,45.8,cuda,painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__impressionist__s0.png,0,45.8,cuda,impressionist oil painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__impressionist__s1.png,1,45.8,cuda,impressionist oil painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__impressionist__s2.png,2,45.9,cuda,impressionist oil painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__monet__s0.png,0,45.9,cuda,painting in the style of Claude Monet of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__monet__s1.png,1,45.9,cuda,painting in the style of Claude Monet of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__monet__s2.png,2,45.9,cuda,painting in the style of Claude Monet of a mountain lake at dawn with a wooden jetty
+new-city-rain__plain__s0.png,0,45.9,cuda,painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__plain__s1.png,1,45.9,cuda,painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__plain__s2.png,2,45.9,cuda,painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__impressionist__s0.png,0,45.9,cuda,impressionist oil painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__impressionist__s1.png,1,45.9,cuda,impressionist oil painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__impressionist__s2.png,2,45.9,cuda,impressionist oil painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__monet__s0.png,0,45.9,cuda,painting in the style of Claude Monet of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__monet__s1.png,1,45.9,cuda,painting in the style of Claude Monet of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__monet__s2.png,2,45.9,cuda,painting in the style of Claude Monet of a busy modern city street with cars and neon signs on a rainy night
+new-wind-turbines__plain__s0.png,0,45.9,cuda,painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__plain__s1.png,1,45.9,cuda,painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__plain__s2.png,2,45.9,cuda,painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__impressionist__s0.png,0,45.9,cuda,impressionist oil painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__impressionist__s1.png,1,45.9,cuda,impressionist oil painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__impressionist__s2.png,2,45.9,cuda,impressionist oil painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__monet__s0.png,0,45.9,cuda,painting in the style of Claude Monet of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__monet__s1.png,1,45.9,cuda,painting in the style of Claude Monet of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__monet__s2.png,2,45.9,cuda,painting in the style of Claude Monet of wind turbines in a yellow rapeseed field under a cloudy sky
+new-cat-window__plain__s0.png,0,45.9,cuda,painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__plain__s1.png,1,45.9,cuda,painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__plain__s2.png,2,45.9,cuda,painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__impressionist__s0.png,0,45.9,cuda,impressionist oil painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__impressionist__s1.png,1,45.9,cuda,impressionist oil painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__impressionist__s2.png,2,45.9,cuda,impressionist oil painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__monet__s0.png,0,45.9,cuda,painting in the style of Claude Monet of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__monet__s1.png,1,45.9,cuda,painting in the style of Claude Monet of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__monet__s2.png,2,45.9,cuda,painting in the style of Claude Monet of a black cat sleeping on a windowsill in afternoon light
+new-old-man__plain__s0.png,0,45.9,cuda,"painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__plain__s1.png,1,45.9,cuda,"painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__plain__s2.png,2,45.9,cuda,"painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__impressionist__s0.png,0,45.9,cuda,"impressionist oil painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__impressionist__s1.png,1,45.9,cuda,"impressionist oil painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__impressionist__s2.png,2,45.9,cuda,"impressionist oil painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__monet__s0.png,0,45.9,cuda,"painting in the style of Claude Monet of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__monet__s1.png,1,45.9,cuda,"painting in the style of Claude Monet of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__monet__s2.png,2,45.9,cuda,"painting in the style of Claude Monet of a portrait of an old man with a gray beard, seen from the front"
+new-lemons__plain__s0.png,0,45.9,cuda,painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__plain__s1.png,1,45.9,cuda,painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__plain__s2.png,2,45.9,cuda,painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__impressionist__s0.png,0,45.9,cuda,impressionist oil painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__impressionist__s1.png,1,45.9,cuda,impressionist oil painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__impressionist__s2.png,2,45.9,cuda,impressionist oil painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__monet__s0.png,0,45.9,cuda,painting in the style of Claude Monet of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__monet__s1.png,1,45.9,cuda,painting in the style of Claude Monet of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__monet__s2.png,2,45.9,cuda,painting in the style of Claude Monet of a bowl of lemons and a glass of water on a kitchen table
+new-bicycle__plain__s0.png,0,45.9,cuda,"painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__plain__s1.png,1,45.9,cuda,"painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__plain__s2.png,2,45.9,cuda,"painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__impressionist__s0.png,0,45.9,cuda,"impressionist oil painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__impressionist__s1.png,1,45.9,cuda,"impressionist oil painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__impressionist__s2.png,2,45.9,cuda,"impressionist oil painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__monet__s0.png,0,45.9,cuda,"painting in the style of Claude Monet of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__monet__s1.png,1,45.9,cuda,"painting in the style of Claude Monet of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__monet__s2.png,2,45.9,cuda,"painting in the style of Claude Monet of a red bicycle leaning against a white wall, hard midday shadows"
+new-autumn-park__plain__s0.png,0,45.9,cuda,painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__plain__s1.png,1,45.9,cuda,painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__plain__s2.png,2,45.9,cuda,painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__impressionist__s0.png,0,45.9,cuda,impressionist oil painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__impressionist__s1.png,1,45.9,cuda,impressionist oil painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__impressionist__s2.png,2,45.9,cuda,impressionist oil painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__monet__s0.png,0,45.9,cuda,painting in the style of Claude Monet of people walking dogs in a park with orange autumn trees
+new-autumn-park__monet__s1.png,1,45.9,cuda,painting in the style of Claude Monet of people walking dogs in a park with orange autumn trees
+new-autumn-park__monet__s2.png,2,45.9,cuda,painting in the style of Claude Monet of people walking dogs in a park with orange autumn trees
+val-venice__plain__s0.png,0,45.9,cuda,"painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__plain__s1.png,1,45.9,cuda,"painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__plain__s2.png,2,45.9,cuda,"painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__impressionist__s0.png,0,45.9,cuda,"impressionist oil painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__impressionist__s1.png,1,45.9,cuda,"impressionist oil painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__impressionist__s2.png,2,45.9,cuda,"impressionist oil painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__monet__s0.png,0,45.9,cuda,"painting in the style of Claude Monet of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__monet__s1.png,1,45.9,cuda,"painting in the style of Claude Monet of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__monet__s2.png,2,45.9,cuda,"painting in the style of Claude Monet of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-customs-house__plain__s0.png,0,45.9,cuda,"painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__plain__s1.png,1,45.9,cuda,"painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__plain__s2.png,2,45.9,cuda,"painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__impressionist__s0.png,0,45.9,cuda,"impressionist oil painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__impressionist__s1.png,1,45.9,cuda,"impressionist oil painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__impressionist__s2.png,2,45.9,cuda,"impressionist oil painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__monet__s0.png,0,45.9,cuda,"painting in the style of Claude Monet of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__monet__s1.png,1,45.9,cuda,"painting in the style of Claude Monet of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__monet__s2.png,2,45.9,cuda,"painting in the style of Claude Monet of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-parliament__plain__s0.png,0,45.9,cuda,"painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__plain__s1.png,1,45.9,cuda,"painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__plain__s2.png,2,45.9,cuda,"painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__impressionist__s0.png,0,45.9,cuda,"impressionist oil painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__impressionist__s1.png,1,45.9,cuda,"impressionist oil painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__impressionist__s2.png,2,45.9,cuda,"impressionist oil painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__monet__s0.png,0,45.9,cuda,"painting in the style of Claude Monet of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__monet__s1.png,1,45.9,cuda,"painting in the style of Claude Monet of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__monet__s2.png,2,45.9,cuda,"painting in the style of Claude Monet of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-poppies__plain__s0.png,0,45.9,cuda,"painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__plain__s1.png,1,45.9,cuda,"painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__plain__s2.png,2,45.9,cuda,"painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__impressionist__s0.png,0,45.9,cuda,"impressionist oil painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__impressionist__s1.png,1,45.9,cuda,"impressionist oil painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__impressionist__s2.png,2,45.9,cuda,"impressionist oil painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__monet__s0.png,0,45.9,cuda,"painting in the style of Claude Monet of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__monet__s1.png,1,45.8,cuda,"painting in the style of Claude Monet of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__monet__s2.png,2,45.9,cuda,"painting in the style of Claude Monet of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-creuse__plain__s0.png,0,45.8,cuda,"painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__plain__s1.png,1,45.8,cuda,"painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__plain__s2.png,2,45.8,cuda,"painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__impressionist__s0.png,0,45.8,cuda,"impressionist oil painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__impressionist__s1.png,1,45.8,cuda,"impressionist oil painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__impressionist__s2.png,2,45.8,cuda,"impressionist oil painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__monet__s0.png,0,45.8,cuda,"painting in the style of Claude Monet of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__monet__s1.png,1,45.8,cuda,"painting in the style of Claude Monet of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__monet__s2.png,2,45.8,cuda,"painting in the style of Claude Monet of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+ctrl-photo__s0.png,0,45.8,cuda,"a sharp photograph of a golden retriever running on a beach, natural light"
+ctrl-photo__s1.png,1,45.8,cuda,"a sharp photograph of a golden retriever running on a beach, natural light"
+ctrl-photo__s2.png,2,45.8,cuda,"a sharp photograph of a golden retriever running on a beach, natural light"
+ctrl-product__s0.png,0,45.8,cuda,a studio product photo of a white ceramic coffee mug on a plain gray background
+ctrl-product__s1.png,1,45.8,cuda,a studio product photo of a white ceramic coffee mug on a plain gray background
+ctrl-product__s2.png,2,45.8,cuda,a studio product photo of a white ceramic coffee mug on a plain gray background
+ctrl-text__s0.png,0,45.9,cuda,"a wooden shop sign that says OPEN TODAY, photograph"
+ctrl-text__s1.png,1,45.8,cuda,"a wooden shop sign that says OPEN TODAY, photograph"
+ctrl-text__s2.png,2,45.8,cuda,"a wooden shop sign that says OPEN TODAY, photograph"
+ctrl-vector__s0.png,0,45.8,cuda,"a flat vector illustration of a rocket, solid colors, clean edges, white background"
+ctrl-vector__s1.png,1,45.9,cuda,"a flat vector illustration of a rocket, solid colors, clean edges, white background"
+ctrl-vector__s2.png,2,45.9,cuda,"a flat vector illustration of a rocket, solid colors, clean edges, white background"

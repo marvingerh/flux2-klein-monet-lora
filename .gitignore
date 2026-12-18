@@ -1,0 +1,18 @@
+# Local Python environments
+.venv/
+.python/
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Personal planning notes
+Wochenendprojekt*.md
+
+# LoRA files: only the chosen one is published
+runs/*
+!runs/run-01/
+runs/run-01/*
+!runs/run-01/checkpoint-1500/
+runs/run-01/checkpoint-1500/*
+!runs/run-01/checkpoint-1500/pytorch_lora_weights.safetensors

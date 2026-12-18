@@ -1,0 +1,34 @@
+# Options for scripts/vendor/train_dreambooth_lora_flux2_klein.py (Diffusers v0.43.0).
+# Change ONE value per run, give each run its own output_dir, and note why in LOGBUCH.md.
+
+pretrained_model_name_or_path: black-forest-labs/FLUX.2-klein-base-4B
+output_dir: runs/run-01
+
+# Data
+dataset_name: data/train          # images + metadata.jsonl
+image_column: image
+caption_column: text
+instance_prompt: clmnt style painting   # required by the script; only used if a caption is empty
+resolution: 1024
+use_aspect_ratio_buckets: true    # keep the paintings' shapes instead of cropping to squares
+center_crop: true
+
+# LoRA size: higher rank = more capacity, but memorises more easily
+rank: 16
+lora_alpha: 16                    # equal to rank = LoRA applied at normal strength
+
+# Learning
+learning_rate: 0.0001
+lr_scheduler: constant
+train_batch_size: 1
+max_train_steps: 1500             # 25 images, so each is seen 60 times
+checkpointing_steps: 250          # 6 checkpoints to compare
+seed: 0
+
+# Memory
+mixed_precision: bf16
+gradient_checkpointing: true      # slower, but needs much less VRAM
+cache_latents: true
+offload: true
+
+report_to: tensorboard

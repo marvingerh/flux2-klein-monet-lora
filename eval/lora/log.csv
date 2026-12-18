@@ -1,0 +1,52 @@
+file,seed,seconds,device,prompt
+new-mountain-lake__trigger__s0.png,0,52.8,cuda,clmnt style painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__trigger__s1.png,1,53.0,cuda,clmnt style painting of a mountain lake at dawn with a wooden jetty
+new-mountain-lake__trigger__s2.png,2,53.2,cuda,clmnt style painting of a mountain lake at dawn with a wooden jetty
+new-city-rain__trigger__s0.png,0,53.3,cuda,clmnt style painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__trigger__s1.png,1,53.3,cuda,clmnt style painting of a busy modern city street with cars and neon signs on a rainy night
+new-city-rain__trigger__s2.png,2,53.3,cuda,clmnt style painting of a busy modern city street with cars and neon signs on a rainy night
+new-wind-turbines__trigger__s0.png,0,53.3,cuda,clmnt style painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__trigger__s1.png,1,53.3,cuda,clmnt style painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-wind-turbines__trigger__s2.png,2,53.4,cuda,clmnt style painting of wind turbines in a yellow rapeseed field under a cloudy sky
+new-cat-window__trigger__s0.png,0,53.3,cuda,clmnt style painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__trigger__s1.png,1,53.3,cuda,clmnt style painting of a black cat sleeping on a windowsill in afternoon light
+new-cat-window__trigger__s2.png,2,53.3,cuda,clmnt style painting of a black cat sleeping on a windowsill in afternoon light
+new-old-man__trigger__s0.png,0,53.3,cuda,"clmnt style painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__trigger__s1.png,1,53.3,cuda,"clmnt style painting of a portrait of an old man with a gray beard, seen from the front"
+new-old-man__trigger__s2.png,2,53.3,cuda,"clmnt style painting of a portrait of an old man with a gray beard, seen from the front"
+new-lemons__trigger__s0.png,0,53.3,cuda,clmnt style painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__trigger__s1.png,1,53.3,cuda,clmnt style painting of a bowl of lemons and a glass of water on a kitchen table
+new-lemons__trigger__s2.png,2,53.3,cuda,clmnt style painting of a bowl of lemons and a glass of water on a kitchen table
+new-bicycle__trigger__s0.png,0,53.3,cuda,"clmnt style painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__trigger__s1.png,1,53.3,cuda,"clmnt style painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-bicycle__trigger__s2.png,2,53.3,cuda,"clmnt style painting of a red bicycle leaning against a white wall, hard midday shadows"
+new-autumn-park__trigger__s0.png,0,53.3,cuda,clmnt style painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__trigger__s1.png,1,53.3,cuda,clmnt style painting of people walking dogs in a park with orange autumn trees
+new-autumn-park__trigger__s2.png,2,53.3,cuda,clmnt style painting of people walking dogs in a park with orange autumn trees
+val-venice__trigger__s0.png,0,53.3,cuda,"clmnt style painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__trigger__s1.png,1,53.3,cuda,"clmnt style painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-venice__trigger__s2.png,2,53.3,cuda,"clmnt style painting of a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+val-customs-house__trigger__s0.png,0,53.3,cuda,"clmnt style painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__trigger__s1.png,1,53.3,cuda,"clmnt style painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-customs-house__trigger__s2.png,2,53.3,cuda,"clmnt style painting of a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+val-parliament__trigger__s0.png,0,53.3,cuda,"clmnt style painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__trigger__s1.png,1,53.3,cuda,"clmnt style painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-parliament__trigger__s2.png,2,53.3,cuda,"clmnt style painting of the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+val-poppies__trigger__s0.png,0,53.3,cuda,"clmnt style painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__trigger__s1.png,1,53.3,cuda,"clmnt style painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-poppies__trigger__s2.png,2,53.3,cuda,"clmnt style painting of a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+val-creuse__trigger__s0.png,0,53.3,cuda,"clmnt style painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__trigger__s1.png,1,53.3,cuda,"clmnt style painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+val-creuse__trigger__s2.png,2,53.3,cuda,"clmnt style painting of a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+ctrl-photo__s0.png,0,53.3,cuda,"a sharp photograph of a golden retriever running on a beach, natural light"
+ctrl-photo__s1.png,1,53.3,cuda,"a sharp photograph of a golden retriever running on a beach, natural light"
+ctrl-photo__s2.png,2,53.3,cuda,"a sharp photograph of a golden retriever running on a beach, natural light"
+ctrl-product__s0.png,0,53.3,cuda,a studio product photo of a white ceramic coffee mug on a plain gray background
+ctrl-product__s1.png,1,53.3,cuda,a studio product photo of a white ceramic coffee mug on a plain gray background
+ctrl-product__s2.png,2,53.3,cuda,a studio product photo of a white ceramic coffee mug on a plain gray background
+ctrl-text__s0.png,0,53.3,cuda,"a wooden shop sign that says OPEN TODAY, photograph"
+ctrl-text__s1.png,1,53.3,cuda,"a wooden shop sign that says OPEN TODAY, photograph"
+ctrl-text__s2.png,2,53.3,cuda,"a wooden shop sign that says OPEN TODAY, photograph"
+ctrl-vector__s0.png,0,53.3,cuda,"a flat vector illustration of a rocket, solid colors, clean edges, white background"
+ctrl-vector__s1.png,1,53.3,cuda,"a flat vector illustration of a rocket, solid colors, clean edges, white background"
+ctrl-vector__s2.png,2,53.3,cuda,"a flat vector illustration of a rocket, solid colors, clean edges, white background"

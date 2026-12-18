@@ -1,0 +1,86 @@
+{
+  "variants": {
+    "plain": "painting of {content}",
+    "impressionist": "impressionist oil painting of {content}",
+    "monet": "painting in the style of Claude Monet of {content}",
+    "trigger": "clmnt style painting of {content}",
+    "trigger_light": "clmnt style painting of {content}, soft hazy light, pastel colours, visible broken brushstrokes"
+  },
+  "style_prompts": [
+    {
+      "id": "new-mountain-lake",
+      "content": "a mountain lake at dawn with a wooden jetty"
+    },
+    {
+      "id": "new-city-rain",
+      "content": "a busy modern city street with cars and neon signs on a rainy night"
+    },
+    {
+      "id": "new-wind-turbines",
+      "content": "wind turbines in a yellow rapeseed field under a cloudy sky"
+    },
+    {
+      "id": "new-cat-window",
+      "content": "a black cat sleeping on a windowsill in afternoon light"
+    },
+    {
+      "id": "new-old-man",
+      "content": "a portrait of an old man with a gray beard, seen from the front"
+    },
+    {
+      "id": "new-lemons",
+      "content": "a bowl of lemons and a glass of water on a kitchen table"
+    },
+    {
+      "id": "new-bicycle",
+      "content": "a red bicycle leaning against a white wall, hard midday shadows"
+    },
+    {
+      "id": "new-autumn-park",
+      "content": "people walking dogs in a park with orange autumn trees"
+    },
+    {
+      "id": "val-venice",
+      "val_id": 14630,
+      "content": "a palace facade with arched windows on a canal, a gondola moored in front, shimmering blue-green water, cool light"
+    },
+    {
+      "id": "val-customs-house",
+      "val_id": 16542,
+      "content": "a small stone cottage with a chimney on a cliff top above the sea, a hedge running beside it, hazy pale blue light"
+    },
+    {
+      "id": "val-parliament",
+      "val_id": 16584,
+      "content": "the silhouette of a large gothic building with towers beside a river, blue fog, pink clouds, a small boat on the water"
+    },
+    {
+      "id": "val-poppies",
+      "val_id": 4783,
+      "content": "a field of red poppies with a tall slender poplar and round trees, blue hills in the distance, clear blue sky"
+    },
+    {
+      "id": "val-creuse",
+      "val_id": 81546,
+      "content": "a river running through a steep rocky valley, a small bare tree by the water, hills in purple and green, bright daylight"
+    }
+  ],
+  "control_prompts": [
+    {
+      "id": "ctrl-photo",
+      "prompt": "a sharp photograph of a golden retriever running on a beach, natural light"
+    },
+    {
+      "id": "ctrl-product",
+      "prompt": "a studio product photo of a white ceramic coffee mug on a plain gray background"
+    },
+    {
+      "id": "ctrl-text",
+      "prompt": "a wooden shop sign that says OPEN TODAY, photograph"
+    },
+    {
+      "id": "ctrl-vector",
+      "prompt": "a flat vector illustration of a rocket, solid colors, clean edges, white background"
+    }
+  ]
+}

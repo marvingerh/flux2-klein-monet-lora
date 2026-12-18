@@ -1,0 +1,10 @@
+== 1/4 GPU check
+NVIDIA A40, 46068 MiB, 595.112.07
+== 2/4 Python 3.12 environment
+== 3/4 PyTorch sees the GPU?
+2.15.0+cu132 NVIDIA A40
+== 4/4 Model download (about 16 GB)
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 18 files:   6%|▌         | 1/18 [00:00<00:02,  7.78it/s]Fetching 18 files:  39%|███▉      | 7/18 [00:00<00:00, 35.18it/s]Fetching 18 files:  72%|███████▏  | 13/18 [00:00<00:00, 41.97it/s]Fetching 18 files: 100%|██████████| 18/18 [00:14<00:00,  1.17s/it]Fetching 18 files: 100%|██████████| 18/18 [00:14<00:00,  1.22it/s]
+/workspace/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d
+SETUP OK

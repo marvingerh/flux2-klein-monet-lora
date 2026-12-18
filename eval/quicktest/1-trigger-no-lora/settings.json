@@ -1,0 +1,7 @@
+{
+  "model": "black-forest-labs/FLUX.2-klein-base-4B",
+  "lora": null,
+  "size": 1024,
+  "steps": 50,
+  "guidance": 4.0
+}
