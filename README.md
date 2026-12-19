@@ -2,7 +2,7 @@
 
 ## Abstract
 
-When asked for a painting "in the style of Claude Monet", the open image model FLUX.2 [klein] 4B Base produces saturated colours, sharp outlines and invented signatures. This project tests whether a small add-on to the model, a LoRA, can teach it Monet's actual style from only 25 paintings. The LoRA was trained for 52 minutes on one GPU and evaluated on 17 fixed prompts, including 5 Monet paintings that were not used in training. With the LoRA, the generated images come clearly closer to Monet on all 13 painting prompts. The best results need the LoRA at double strength, which damages composition or content in 4 of 17 prompts. The total cost was $3.04.
+When asked for a painting "in the style of Claude Monet", the open image model FLUX.2 [klein] 4B Base produces saturated colours, sharp outlines and invented signatures. This project tests whether a small add-on to the model, a LoRA, can teach it Monet's actual style from only 25 paintings. The LoRA was trained for 52 minutes on one GPU and evaluated on 17 fixed prompts, including 5 Monet paintings that were not used in training. With the LoRA, the generated images come clearly closer to Monet on all 13 painting prompts. The best results need the LoRA at double strength, which damages composition or content in 5 of 17 prompts. The total cost was $3.04.
 
 ![A real Monet next to the base model and the LoRA](docs/hero.jpg)
 
