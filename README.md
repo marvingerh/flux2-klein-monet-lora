@@ -191,7 +191,7 @@ bash scripts/pod_run.sh after 1500 2.0         # 51 "after" images at step 1500,
 POD="root@IP -p PORT" bash scripts/pod_sync.sh down
 ```
 
-Package versions are pinned in [`requirements.txt`](requirements.txt) and [`requirements-train.txt`](requirements-train.txt). PyTorch 2.15 needs CUDA 13.2 and an NVIDIA driver 580 or newer, and `pod_setup.sh` checks that before doing anything else. My notes on every decision and every thing that went wrong are in [`LOGBUCH.md`](LOGBUCH.md), in German.
+Package versions are pinned in [`requirements.txt`](requirements.txt) and [`requirements-train.txt`](requirements-train.txt). PyTorch 2.15 needs CUDA 13.2 and an NVIDIA driver 580 or newer, and `pod_setup.sh` checks that before doing anything else. My notes on every decision and everything that went wrong are in [`LOGBUCH.md`](LOGBUCH.md), in German.
 
 ## Licences
 
